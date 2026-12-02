@@ -148,7 +148,15 @@ file and refuse to end a turn while ruff, ty, or the tests fail. For
 multi-hour work, `/marathon` keeps a run ledger and commits a checkpoint per
 step; the status line records the subscription usage windows, a guard warns
 at 80% and allows only checkpoint actions at 92%, and a stop hook keeps an
-active run moving. Personal overrides go in
+active run moving. Given a time budget ("work for the next 12 hours"), the
+run records a deadline, checks up front that every step can build on the
+machine and reports what is blocked, and when a batch of steps is done with
+time left it plans the next batch from evidence (unfinished requests, the
+roadmap, a reviewer audit); it stops early and says so when nothing worth
+doing is left. The deadline is wall-clock and never a usage target: the run
+still pauses at 80% and resumes after the window resets, as long as the
+session stays open (`claude --bg` survives a closed terminal). Personal
+overrides go in
 `CLAUDE.local.md` and `.claude/settings.local.json`, both gitignored.
 
 **Unattended runs.** Everything runs locally; there is no remote CI.
@@ -176,6 +184,8 @@ improvement at a time and does nothing while the previous one is unmerged.
   the release workflow as needed.
 - Run `uvx nox` here to render the pure, Rust, and Proprietary variants and
   run their full checks.
+- `uvx nox -s hooks` runs the tests in `tests/` for the hook scripts under
+  `template/.claude/hooks/`.
 - The agent setup under `template/.claude/` reaches every project on
   `copier update`; keep it general, and grow rules from recurring failures
   rather than speculation.

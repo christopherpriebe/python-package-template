@@ -15,7 +15,7 @@ is Jinja source that Copier renders into a new project.
   generated project ships with. A change here reaches every project on its
   next `copier update`, so keep it general and keep it short.
 - `noxfile.py`: the self-test. Renders both variants and runs their full nox
-  suites.
+  suites; the `hooks` session tests the hook scripts in `tests/`.
 - `README.md`: user-facing docs. Its "Layout of a generated project" and
   "Choices baked in" sections describe `template/`; update them in the same
   change as the template.
@@ -33,6 +33,7 @@ plus an annotated tag. Never commit to `main` or `dev` directly.
     uvx nox                        # both variants, every default session
     uvx nox -s generated-pure      # one variant
     uvx nox -- -s lint typecheck   # pass a session selection through
+    uvx nox -s hooks               # tests for template/.claude/hooks/
 
 The self-test renders from `HEAD`, so the repo needs at least one commit;
 uncommitted changes are included. To inspect a render by hand:
@@ -55,7 +56,9 @@ uncommitted changes are included. To inspect a render by hand:
 - Never patch a rendered project to fix a template bug; fix the template and
   re-render.
 - Hook scripts under `template/.claude/hooks/` are copied verbatim and are
-  linted and type-checked by the generated project's own gate.
+  linted and type-checked by the generated project's own gate. Their tests
+  live in `tests/` at the root of this repo, so generated projects do not
+  carry tests for template machinery.
 
 ## Why the agent setup is small
 

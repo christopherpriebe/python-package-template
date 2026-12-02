@@ -56,3 +56,11 @@ def generated(session: nox.Session, variant: str) -> None:
     session.run("git", "init", "--quiet", external=True)
     session.run("uv", "sync", external=True)
     session.run("uv", "run", "nox", *session.posargs, external=True)
+
+
+@nox.session
+def hooks(session: nox.Session) -> None:
+    """Test the hook scripts under ``template/.claude/hooks/``."""
+    session.run(
+        "uvx", "--python=3.13", "pytest", "tests", *session.posargs, external=True
+    )

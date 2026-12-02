@@ -82,6 +82,14 @@ marathon driver sends you back to the next step if you stop while a run is
 active. Pausing means: commit, set the ledger to paused with the reset time,
 schedule a one-shot resume with CronCreate, tell the user, end the turn.
 
+A request with a time budget ("work for the next 12 hours") is a
+`/marathon` with an `until:` deadline in the ledger: when a batch of steps
+is done and time is left, the driver sends you back to plan the next batch
+from evidence, and the run ends early, saying so, when nothing worth doing
+is left. Before the first step, check that the gate and every planned step
+can run on this machine and report what is blocked. A time budget is never
+a usage target: the usage thresholds always win.
+
 ## Unattended runs
 
 `uv run nox -s autopilot -- <task>` runs `/autopilot` headless: one task,
