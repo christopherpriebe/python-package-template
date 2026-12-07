@@ -79,11 +79,12 @@ Repeat until every step is checked:
    before it, go to Finishing.
 3. Do the next unchecked step. Use `/feature` for anything that needs
    tests; delegate per the model table in `CLAUDE.md`.
-4. Run `uv run nox`. Commit under the user's identity, with the
-   `Co-Authored-By: Claude <noreply@anthropic.com>` trailer and the
-   Conventional Commits type that fits the step (`feat`, `fix`, `refactor`,
-   `test`, `docs`, `chore`) and the scope `<slug>`. Mark the step `[x]` with
-   the short commit hash and rewrite `## Next`.
+4. Run `uv run nox`. Commit with Claude as the author and no trailer
+   (`git commit --author="Claude <noreply@anthropic.com>"`): nobody reviews
+   a marathon's steps as they land. Use the Conventional Commits type that
+   fits the step (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`) and
+   the scope `<slug>`. Mark the step `[x]` with the short commit hash and
+   rewrite `## Next`.
 5. Don't end the turn between steps. A step that fails twice moves to
    `## Blocked` with what you tried; go on with the next one.
 

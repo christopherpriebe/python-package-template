@@ -26,7 +26,7 @@ Everything runs through uv. Never `pip`; never activate the venv by hand.
 - New behavior has a test that fails without it. Coverage stays at or above 90%.
 - Suppressions (`# noqa`, `# ty: ignore[...]`{% if use_rust %}, `#[expect]`{% endif %}) carry a reason on the line and appear in your summary. `# type: ignore` is never used; the checker ignores it.
 - No new dependency without saying why.
-- No commit or push unless asked (`/autopilot` commits on its own branch), and never directly on `main` or `dev`. Commits use Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`; imperative subject under 72 characters; body says why) and the user's own git identity, never `--author`. Every commit you helped write ends with the trailer `Co-Authored-By: Claude <noreply@anthropic.com>`; under `/autopilot` the launcher makes Claude the sole author and no trailer is added.
+- No commit or push unless asked (`/autopilot` commits on its own branch), and never directly on `main` or `dev`. Commits use Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`; imperative subject under 72 characters; body says why). Authorship records whether the user reviewed the change. Work the user reviews in the session is committed under their own git identity and ends with the trailer `Co-Authored-By: Claude <noreply@anthropic.com>`. Work they don't review, meaning every `/marathon` commit and anything the user says they won't review, is committed with `git commit --author="Claude <noreply@anthropic.com>"` and no trailer. Under `/autopilot` the launcher makes Claude the sole author.
 
 ## Direction
 

@@ -18,6 +18,14 @@ Nothing at the moment.
 
 ### Decided and built
 
+- **Unreviewed work has Claude as its author (2026-12-07).** The AI
+  disclosure already said so, but only `/autopilot` did it: `/marathon`
+  committed under the owner's name with a co-author trailer, so a whole
+  unattended run read as the owner's work. `CLAUDE.md` now ties authorship
+  to review: work the user reviews in the session keeps their identity and
+  the trailer, and every `/marathon` commit and anything the user says they
+  won't review uses `git commit --author="Claude <noreply@anthropic.com>"`,
+  which the allowlist already covers.
 - **The owner steers agents through `ROADMAP.md` (2026-12-07).** Every
   generated project ships `ROADMAP.md` with this same "Direction and
   decisions" section (`template/ROADMAP.md.jinja`). `CLAUDE.md` tells agents

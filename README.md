@@ -141,8 +141,9 @@ the extension when anything under `crates/` changes.
 **Agents.** `CLAUDE.md` stays short and holds commands, the definition of done,
 and a model-tier table (opus plans and reviews, sonnet implements, haiku reads;
 never fable unless asked). Style rules live in `.claude/rules/` and load only
-when a matching path is touched. Commits made with an agent's help carry a
-`Co-Authored-By: Claude` trailer under your own identity. Subagents pin a model and a tool set: the
+when a matching path is touched. A commit you review in the session carries a
+`Co-Authored-By: Claude` trailer under your own identity; one you don't, such as
+every `/marathon` step, has Claude as its author. Subagents pin a model and a tool set: the
 reviewer cannot edit, the scout can only read, the implementer never touches
 `tests/`. A defective test is reported, never edited. Hooks format every edited
 file and refuse to end a turn while ruff, ty, or the tests fail. For
