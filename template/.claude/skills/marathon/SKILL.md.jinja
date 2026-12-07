@@ -102,8 +102,9 @@ has not passed.
 1. Read `.claude/usage.json` and run `date`. At the warn threshold, go to
    Pausing. With less than about 30 minutes left, go to Finishing.
 2. Gather candidates, in this order, stopping when you have a batch:
-   - items the user asked for that are not done, and entries under
-     `## Blocked` that have become possible;
+   - items the user asked for that are not done, items under "Decided,
+     being built" in `ROADMAP.md`, and entries under `## Blocked` that have
+     become possible;
    - known issues in `ROADMAP.md`, `TODO.md`, or the issue tracker, when
      the project has them;
    - the list under `improve` in `/autopilot`;
@@ -115,8 +116,10 @@ has not passed.
    contradicts, a roadmap entry) and a reader of the pull request would
    want it. Not steps: renames and reformatting, comment or docstring
    churn, tests added to raise a coverage number, abstractions for needs
-   nobody has yet, and any new feature or public interface the user or the
-   roadmap did not ask for.
+   nobody has yet, any new feature or public interface the user or the
+   roadmap did not ask for, and anything `ROADMAP.md` lists as settled. A
+   candidate that needs the owner's OK goes under "Waiting for the owner"
+   in `ROADMAP.md`, not into the batch.
 4. Fewer than two candidates pass: the work is exhausted. Do not invent
    more. Go to Finishing with `ended: exhausted`.
 5. Otherwise append `## Batch <n>` with 5 to 10 steps to the ledger,

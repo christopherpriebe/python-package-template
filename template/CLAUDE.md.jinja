@@ -28,6 +28,14 @@ Everything runs through uv. Never `pip`; never activate the venv by hand.
 - No new dependency without saying why.
 - No commit or push unless asked (`/autopilot` commits on its own branch), and never directly on `main` or `dev`. Commits use Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`; imperative subject under 72 characters; body says why) and the user's own git identity, never `--author`. Every commit you helped write ends with the trailer `Co-Authored-By: Claude <noreply@anthropic.com>`; under `/autopilot` the launcher makes Claude the sole author and no trailer is added.
 
+## Direction
+
+`ROADMAP.md` holds the owner's direction. Read its "Direction and
+decisions" section before planning: build what is decided, don't reopen
+what is settled, and put anything that needs the owner's OK under "Waiting
+for the owner" instead of building it. When a decided item lands, move it
+to "Decided and built".
+
 ## Branches
 
 `main` holds releases only. `dev` accumulates feature PRs, squash-merged.

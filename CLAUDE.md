@@ -19,19 +19,22 @@ is Jinja source that Copier renders into a new project.
 - `README.md`: user-facing docs. Its "Layout of a generated project" and
   "Choices baked in" sections describe `template/`; update them in the same
   change as the template.
+- `ROADMAP.md`: the owner's direction for this template. Read its
+  "Direction and decisions" section before planning a change, and move an
+  item to "Decided and built" when it lands.
 
 ## Branches
 
-`main` holds released template versions only; tag them `v*` so projects can
-`copier update` to a known state. `dev` accumulates squash-merged pull
-requests. Template work happens on `dev-<slug>` branches cut from `dev`, and
-pull requests target `dev`. A release is `dev` fast-forwarded into `main`
-plus an annotated tag. Never commit to `main` or `dev` directly.
+`master` is the only long-lived branch; there is no `dev`. Work happens on a
+`dev-<slug>` branch cut from `master`, and a session's work, however long,
+lands on `master` as one squash-merged commit (`git merge --squash`).
+Nothing else is committed to `master` directly. Tag a released state `v*`
+so projects can `copier update` to it. Pushing is the owner's.
 
 ## Testing changes
 
-    uvx nox                        # both variants, every default session
-    uvx nox -s generated-pure      # one variant
+    uvx nox                        # every variant, every default session
+    uvx nox -s "generated(variant='pure')"  # one variant: pure, rust or proprietary
     uvx nox -- -s lint typecheck   # pass a session selection through
     uvx nox -s hooks               # tests for template/.claude/hooks/
 

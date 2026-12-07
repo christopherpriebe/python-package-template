@@ -1,7 +1,7 @@
 """Self-test for the template: render each variant and run its nox sessions.
 
     uvx nox                       # every variant, every default session
-    uvx nox -s generated-rust     # one variant
+    uvx nox -s "generated(variant='rust')"  # one variant (pure, rust, proprietary)
     uvx nox -- -s lint typecheck  # pass a session selection to the generated nox
 
 Uncommitted template changes are included (copier --vcs-ref=HEAD).

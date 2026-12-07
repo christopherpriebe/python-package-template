@@ -55,7 +55,7 @@ Pick one small improvement, the first of these that applies: a failing or
 flaky gate; a public behavior with no test; documentation that contradicts
 the code; a `TODO` or `FIXME` with an obvious fix; a dependency upgrade
 inside the declared constraints. No new features and no public interface
-changes. If `git branch --list 'dev-improve-*'` shows a branch that is not
+changes, and nothing `ROADMAP.md` lists as settled. If `git branch --list 'dev-improve-*'` shows a branch that is not
 merged into `dev`, stop without doing anything: one improvement is reviewed
 at a time. Name the branch `dev-improve-<slug>`.
 

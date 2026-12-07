@@ -84,6 +84,7 @@ own files.
 ├── .pre-commit-config.yaml
 ├── .github/workflows/release.yml   # omitted for Proprietary
 ├── CLAUDE.md               # agent entry point: commands, definition of done, model tiers
+├── ROADMAP.md              # the owner's direction for agents, known issues, ideas
 ├── .claude/
 │   ├── settings.json       # permissions and hooks
 │   ├── settings.autopilot.json   # extra denials for unattended runs
@@ -159,6 +160,14 @@ session stays open (`claude --bg` survives a closed terminal). Personal
 overrides go in
 `CLAUDE.local.md` and `.claude/settings.local.json`, both gitignored.
 
+**Direction.** `ROADMAP.md` opens with "Direction and decisions", the
+owner's calls in four lists: decided and being built, decided and built,
+settled as not planned, and waiting for the owner. You steer agents by
+editing it. `/plan` records the calls you make there, `/marathon` builds
+what is decided before it looks for other work, and every agent leaves what
+is settled alone and puts anything that needs your OK under "Waiting for
+the owner" instead of building it.
+
 **Unattended runs.** Everything runs locally; there is no remote CI.
 `uv run nox -s autopilot -- <task>` starts a headless Claude run on one
 task (a description, a plan file, `#<issue>`, `improve`, or
@@ -189,9 +198,10 @@ improvement at a time and does nothing while the previous one is unmerged.
 - The agent setup under `template/.claude/` reaches every project on
   `copier update`; keep it general, and grow rules from recurring failures
   rather than speculation.
-- Branches follow the same model as generated projects: `main` holds tagged
-  releases, `dev` accumulates squash-merged pull requests, and work happens
-  on `dev-<name>` branches cut from `dev`.
+- Branches differ from generated projects: this repo has only `master`.
+  Work happens on `dev-<name>` branches cut from it, each session lands on
+  `master` as one squash-merged commit, and released states are tagged
+  `v*`.
 
 ## AI disclosure
 
