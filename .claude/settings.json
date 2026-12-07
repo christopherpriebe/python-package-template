@@ -10,12 +10,12 @@
       "Bash(git log *)",
       "Bash(git show *)",
       "Bash(git switch *)",
+      "Bash(git merge *)",
       "Bash(git branch *)",
       "Bash(git fetch *)"
     ],
     "ask": [
       "Bash(gh pr create *)",
-      "Bash(git merge *)",
       "Bash(git push *)",
       "Bash(git tag *)"
     ]
